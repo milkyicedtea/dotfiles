@@ -1,0 +1,30 @@
+{
+  "servers": {
+    "gopls": {
+      "command": "gopls",
+      "args": ["serve"],
+      "fileTypes": [".go", ".mod", ".sum"],
+      "rootMarkers": ["go.mod", "go.work", "go.sum"],
+      "settings": {
+        "gopls": {
+          "analyses": {
+            "unusedparams": true,
+            "shadow": true
+          },
+          "staticcheck": true,
+          "gofumpt": true
+        }
+      }
+    },
+    "typescript-language-server": {
+      "disabled": true
+    },
+    "typescript-native": {
+      "command": "tsgo",
+      "args": ["--lsp", "--stdio"],
+      "fileTypes": [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"],
+      "rootMarkers": ["package.json", "tsconfig.json", "jsconfig.json"]
+    }
+  },
+  "idleTimeoutMs": 300000
+}
