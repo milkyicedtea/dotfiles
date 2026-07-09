@@ -1,3 +1,5 @@
+[ -f ~/.bash_env_plant ] && . ~/.bash_env_plant
+
 export EDITOR=micro
 export MICRO_LSP='go=gopls,'
 

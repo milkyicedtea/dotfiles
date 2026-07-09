@@ -84,3 +84,37 @@ llm-update-crush() {
 
   echo "Updated crush.json → $NAME on port $PORT"
 }
+
+jiggle() {
+	#!/bin/bash
+	
+	# Configuration: Size of the bounding square in pixels
+	SQUARE_SIZE=40
+	
+	# Track the current relative position from the center of the square
+	current_x=0
+	current_y=0
+	
+	echo "Wayland jiggler active. Press Ctrl+C to stop."
+	
+	while true; do
+	    # 1. Pick a random target coordinate inside the square (-20 to +20)
+	    half_size=$((SQUARE_SIZE / 2))
+	    target_x=$(( (RANDOM % (SQUARE_SIZE + 1)) - half_size ))
+	    target_y=$(( (RANDOM % (SQUARE_SIZE + 1)) - half_size ))
+	
+	    # 2. Calculate the relative step needed to get to that target
+	    step_x=$((target_x - current_x))
+	    step_y=$((target_y - current_y))
+	
+	    # 3. Move the mouse using corrected ydotool syntax
+	    ydotool mousemove -x $step_x -y $step_y
+	
+	    # 4. Save the new position as the baseline for the next jump
+	    current_x=$target_x
+	    current_y=$target_y
+	
+	    # 5. Sleep for a random interval between 30 and 90 seconds
+	    sleep $((30 + RANDOM % 61))
+	done
+}
