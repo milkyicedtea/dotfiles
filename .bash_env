@@ -1,6 +1,8 @@
 [ -f ~/.bash_env_plant ] && . ~/.bash_env_plant
 
 export EDITOR=micro
+export SYSTEMD_EDITOR=micro
+
 export MICRO_LSP='go=gopls,'
 
 export GPG_TTY=$(tty)
@@ -13,3 +15,6 @@ export PATH=$PATH:$HOME/go/bin
 
 # bun globally installed binaries
 export PATH="/home/cheek/.bun/bin:$PATH"
+
+# enable mold linker
+export LDFLAG="${LDFLAGS} -fuse-ld=mold"

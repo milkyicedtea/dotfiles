@@ -9,7 +9,7 @@ config.initial_rows = 30
 -- config.use_resize_increments = true
 
 config.enable_kitty_graphics = true
-config.front_end = "OpenGL"
+config.front_end = "WebGpu"
 config.max_fps = 120
 
 return config
