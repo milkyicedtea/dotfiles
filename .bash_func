@@ -118,3 +118,9 @@ jiggle() {
 	    sleep $((30 + RANDOM % 61))
 	done
 }
+
+mkcdir ()
+{
+	mkdir -p -- "$1" &&
+	cd -P -- "$1"
+}
