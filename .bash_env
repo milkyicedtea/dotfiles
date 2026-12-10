@@ -17,4 +17,4 @@ export PATH=$PATH:$HOME/go/bin
 export PATH="/home/cheek/.bun/bin:$PATH"
 
 # enable mold linker
-export LDFLAG="${LDFLAGS} -fuse-ld=mold"
+export LDFLAGS="${LDFLAGS} -fuse-ld=mold"
