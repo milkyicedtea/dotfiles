@@ -1,5 +1,7 @@
 alias pacman='sudo pacman'
 
+alias bandwhich='sudo bandwhich'
+
 alias zed='zeditor'
 
 export STEAM_COMPAT_CLIENT_INSTALL_PATH="$HOME/.local/share/Steam"
